@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: raw
+    database: HIRESCOPE
+    schema: RAW
+    tables:
+      - name: gold_skill_demand
+      - name: gold_salary_by_role
+      - name: gold_top_companies

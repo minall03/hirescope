@@ -1,0 +1,15 @@
+version: 2
+models:
+  - name: stg_skill_demand
+    columns:
+      - name: role_family
+        tests: [not_null]
+      - name: skill
+        tests: [not_null]
+      - name: pct_of_postings
+        tests:
+          - not_null
+  - name: mart_top_skills_by_role
+    columns:
+      - name: rank_in_role
+        tests: [not_null]
