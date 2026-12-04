@@ -2,7 +2,7 @@
 
 What skills do India's data, analytics and AI employers actually ask for? HireScope pulls live job postings, cleans them in a lakehouse, and shows skill demand, salary and hiring companies by role.
 
-**Live dashboard:** https://hirescope-aedtvhvbnpvu6hbppuknch.streamlit.app  
+**Live dashboard:** https://hirescope-in.streamlit.app  
 **Case study page:** https://minall03.github.io/hirescope/
 
 ## Pipeline
