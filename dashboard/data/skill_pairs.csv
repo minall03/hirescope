@@ -1,0 +1,26 @@
+skill_a,skill_b,postings
+Deep Learning,GenAI,10
+GenAI,Machine Learning,10
+GenAI,LLM,9
+LLM,Machine Learning,5
+LLM,RAG,5
+Deep Learning,Machine Learning,5
+Python,Spark,5
+Machine Learning,Statistics,5
+GenAI,RAG,4
+Deep Learning,LLM,4
+Python,SQL,4
+Forecasting,Statistics,3
+Machine Learning,Python,3
+AWS,Python,3
+Machine Learning,RAG,3
+LLM,Python,3
+Machine Learning,NLP,3
+AWS,Spark,3
+Azure,Python,3
+Forecasting,Machine Learning,2
+Power BI,Tableau,2
+Airflow,SQL,2
+GenAI,Python,2
+ETL,Power BI,2
+SQL,Spark,2
