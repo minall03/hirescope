@@ -1,12 +1,15 @@
+from pathlib import Path
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import streamlit as st
 
 st.set_page_config(page_title="HireScope | India data & AI job market", layout="wide")
 
-skills = pd.read_csv("data/skill_demand.csv")
-salary = pd.read_csv("data/salary_by_role.csv")
-cos = pd.read_csv("data/top_companies.csv")
+DATA = Path(__file__).parent / "data"
+skills = pd.read_csv(DATA / "skill_demand.csv")
+salary = pd.read_csv(DATA / "salary_by_role.csv")
+cos = pd.read_csv(DATA / "top_companies.csv")
 
 FAMILIES = ["Data Engineering", "AI/ML", "Data Science", "Analyst"]
 COLOR = "#2f6f8f"
