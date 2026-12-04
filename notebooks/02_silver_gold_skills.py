@@ -2,7 +2,7 @@
 # MAGIC %md
 # MAGIC # HireScope | 02 Silver + Gold (clean postings, extract skills)
 # MAGIC
-# MAGIC **Silver:** parse the raw JSON, dedupe, normalise fields, tag a role family.
+# MAGIC **Silver:** parse the raw JSON, dedupe (by posting id, then by company + description so repeated templates count once), normalise fields, tag a role family.
 # MAGIC **Gold:** skill demand per role family and salary stats, ready for a dashboard.
 # MAGIC No API calls here, so you can re-run it as often as you like.
 
@@ -38,6 +38,11 @@ parsed = raw.select(
 # one row per posting; keep the most recent ingest if a posting appears twice
 w = Window.partitionBy("adzuna_id").orderBy(F.col("ingest_ts").desc())
 dedup = parsed.withColumn("rn", F.row_number().over(w)).filter("rn = 1").drop("rn")
+
+# Employers often post the same role in many cities with one identical description.
+# Count each distinct (company, description) once, so one template cannot inflate skill demand.
+w2 = Window.partitionBy("company", "description").orderBy(F.col("posted_at").desc())
+dedup = dedup.withColumn("rn2", F.row_number().over(w2)).filter("rn2 = 1").drop("rn2")
 
 t = F.lower(F.col("title"))
 silver = (
