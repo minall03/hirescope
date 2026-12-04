@@ -1,0 +1,10 @@
+name: hirescope
+version: "1.0.0"
+config-version: 2
+profile: hirescope
+model-paths: ["models"]
+models:
+  hirescope:
+    +materialized: view
+    marts:
+      +materialized: table

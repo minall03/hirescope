@@ -1,0 +1,14 @@
+# Copy to ~/.dbt/profiles.yml and fill in from environment variables. Never commit real credentials.
+hirescope:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: TRANSFORMER
+      database: HIRESCOPE
+      warehouse: COMPUTE_WH
+      schema: ANALYTICS
+      threads: 4
